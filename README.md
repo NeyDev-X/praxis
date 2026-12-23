@@ -1,10 +1,12 @@
 # Praxis
 
-A personal scheduling project for getting back on track after interruptions.
+Praxis helps you turn a project into a next action and get back on track when the day changes. The long-term direction, **Praxis Intelligence**, combines project planning with personal execution so research leads to work instead of endless browsing.
 
-**Status: runnable CLI prototype.** See how a delayed start changes a fixed morning plan. All you need is Node.js (tested on v26); there is nothing to install.
+**Available today: a dependency-free Node.js scheduling CLI.** It demonstrates how a delayed start changes a fixed morning plan. Project planning, Focus Mode, and AI are proposed, not implemented.
 
-## Run the first experiment
+## Run the prototype
+
+From the repository root, with Node.js installed (tested on v26), run:
 
 ```sh
 node praxis.mjs --delay 25
@@ -18,21 +20,35 @@ Ready at 09:25
 Deferred Writing: needs 45 minutes, but only 35 remain before the meeting.
 ```
 
-Research (30 minutes) always comes before Writing (45 minutes). Neither task is split. If the next task overlaps the fixed meeting, it moves to 11:00. A task can end exactly at 10:30.
+Research (30 minutes) always comes before Writing (45 minutes). Neither is split. Work may end exactly when the fixed meeting begins at 10:30. If the next task would overlap the meeting, it starts at 11:00 instead.
 
 | Command | What it does |
 | --- | --- |
-| `node praxis.mjs` | Show the plan with no delay. |
-| `node praxis.mjs --delay MINUTES` | Start that many minutes after 09:00. Use digits only, from `0` to `899` (23:59). Work can finish the next day. |
-| `node praxis.mjs --help` | Show usage and the accepted range. |
+| `node praxis.mjs` | Show the plan with the default 09:00 start. |
+| `node praxis.mjs --delay 25` | Start 25 minutes later. Replace `25` with digits only, from `0` to `899` (23:59). Work can finish the next day. |
+| `node praxis.mjs --help` | Show usage and the accepted range, without printing a schedule. |
 | `node --test praxis.test.mjs` | Run the CLI tests. |
 
-Invalid arguments print an error and usage to stderr, return exit code `2`, and produce no schedule.
+### Errors
 
-## Limits
+For example, `node praxis.mjs --delay 900` exits with code `2`, produces no stdout, and writes this to stderr:
 
-The delay is the only input. The prototype models one interruption before work starts; it does not read a calendar, track work in progress, or save anything.
+```text
+Error: --delay requires an integer from 0 to 899.
+Usage: node praxis.mjs [--delay MINUTES | --help]
+```
 
-## How I'll evaluate it
+Incorrect argument combinations, such as a missing delay value or `--help` combined with other flags, follow the same exit and output rules but start with `Error: expected no arguments, --help, or --delay MINUTES.`
 
-For a future experiment, compare a fixed agenda with a scheduler that replans after each interruption. Use the same simulated delays for both and measure completed work, missed deadlines and schedule changes. Check that no activity overlaps a fixed appointment or starts before its prerequisites finish.
+## Scope and next steps
+
+The only scheduling input is a delay before work begins. The CLI does not read a calendar, accept custom tasks, track work in progress, or save anything. The tests check schedule boundaries, invalid inputs, help, and the exact example above.
+
+- [Roadmap](ROADMAP.md): milestones, acceptance criteria, and the initial 200-hour estimate.
+- [Product](docs/PRODUCT.md): the planned experience, from captured idea to focused work and review.
+- [Architecture](docs/ARCHITECTURE.md): the current CLI and proposed local design.
+- [Evaluation](docs/EVALUATION.md): how future scheduling policies will be compared.
+
+## License
+
+[MIT](LICENSE).
